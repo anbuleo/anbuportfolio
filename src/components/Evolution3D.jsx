@@ -1,6 +1,7 @@
+/* eslint-disable react/no-unknown-property -- react-three-fiber props (args, position, emissive...) */
 import React, { useRef, useMemo, Component, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Center, Float, Stars, Sparkles, Text, RoundedBox } from '@react-three/drei';
+import { Float, Stars, Sparkles, Text, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -15,7 +16,7 @@ class WebGLBoundary extends Component {
     super(props);
     this.state = { hasError: false };
   }
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
   render() {
@@ -224,15 +225,6 @@ const EvolutionScene = () => {
     }
   });
 
-  const titles = [
-    "Developer\nBegins",
-    "Full Stack\nMaster",
-    "Scalable\nArchitecture",
-    "Cloud\nInfrastructure",
-    "AI\nOrchestration",
-    "Innovation\nAwakens"
-  ];
-
   return (
     <>
       <color attach="background" args={['#030303']} />
@@ -249,13 +241,12 @@ const EvolutionScene = () => {
         <group position={[textX, isMobile ? 3 : 0, 0]}>
           {[
             "The Journey Begins", "Frontend Mastery", "Backend Architecture", 
-            "Cloud & DevOps", "Database Engineering", "AI Integration"
+            "Cloud & Desktop", "Database Engineering", "AI Integration"
           ].map((title, i) => (
             <Text
               key={i}
               position={[0, 0, 0]}
               fontSize={isMobile ? 0.8 : 1.2}
-              font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2"
               fontWeight={800}
               anchorX={isMobile ? "center" : "left"}
               anchorY="middle"
@@ -541,33 +532,33 @@ export default function Evolution3D() {
   const sections = [
     { 
       title: "The Journey Begins", 
-      desc: "Starting with a deep dive into core logic and pixel-perfect UI. Building the foundation of seamless digital experiences.",
-      skills: ["HTML/CSS", "JavaScript", "UI/UX", "Responsive Design"]
+      desc: "Starting with core logic and clean, responsive UI: the foundation of every product I build.",
+      skills: ["HTML/CSS", "JavaScript (ES6+)", "Responsive Design", "UI/UX"]
     },
-    { 
-      title: "Frontend Mastery", 
-      desc: "Crafting highly interactive and performant web applications using modern component-based architectures.",
-      skills: ["React", "Vue", "TailwindCSS", "Framer Motion"]
+    {
+      title: "Frontend Mastery",
+      desc: "Building interactive, high-performance React applications with predictable state and polished motion.",
+      skills: ["React", "Redux Toolkit", "Tailwind CSS", "Framer Motion"]
     },
-    { 
-      title: "Backend Architecture", 
-      desc: "Designing scalable microservices, secure authentication, and robust RESTful APIs to power complex applications.",
-      skills: ["Node.js", "Express", "Python", "GraphQL"]
+    {
+      title: "Backend Architecture",
+      desc: "Designing secure REST APIs, real-time systems and role-based access for multi-tenant SaaS products.",
+      skills: ["Node.js", "Express", "Socket.io", "JWT / RBAC"]
     },
-    { 
-      title: "Cloud & DevOps", 
-      desc: "Deploying highly available infrastructure. Automating CI/CD pipelines to deliver features faster and safer.",
-      skills: ["AWS", "Docker", "Kubernetes", "GitHub Actions"]
+    {
+      title: "Cloud & Desktop",
+      desc: "Shipping to the cloud and the desktop, from AWS deployments to offline-first Electron POS apps.",
+      skills: ["AWS", "Netlify / Vercel", "Electron.js", "Git"]
     },
-    { 
-      title: "Database Engineering", 
-      desc: "Architecting flexible NoSQL document stores and relational schemas optimized for high-throughput data.",
-      skills: ["MongoDB", "PostgreSQL", "Redis", "Prisma"]
+    {
+      title: "Database Engineering",
+      desc: "Modelling data for HR, warehouse, order and billing systems in document and relational databases.",
+      skills: ["MongoDB", "Mongoose", "MySQL", "SQLite"]
     },
-    { 
-      title: "AI Integration", 
-      desc: "Pushing boundaries with spatial computing, 3D WebGL, and generative AI to create next-generation applications.",
-      skills: ["Three.js", "OpenAI", "Agentic Workflows", "WebXR"]
+    {
+      title: "AI Integration",
+      desc: "Bringing 3D on the web, LLM APIs and automation workflows into the products I build.",
+      skills: ["Three.js", "LLM APIs", "Automation", "AI-Assisted Dev"]
     }
   ];
 

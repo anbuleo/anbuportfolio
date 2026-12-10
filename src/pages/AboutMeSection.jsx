@@ -1,5 +1,5 @@
 import FadeIn from '../components/FadeIn';
-import { User, Code, Server, Lightbulb, Brain } from 'lucide-react';
+import { Code, Server, Lightbulb, Brain } from 'lucide-react';
 
 function AboutMeSection() {
   const coreCompetencies = [
@@ -45,19 +45,13 @@ function AboutMeSection() {
                  Building scalable products, leading teams, and turning ideas into reality.
                </h3>
                <p className="text-lg text-foreground-muted leading-relaxed mb-6">
-                 I am a <span className="text-white font-semibold">Tech Lead and Full Stack Engineer</span> passionate about building scalable software products, high-performance backend systems, and modern AI-powered applications. With a strong foundation in both technology and business, I focus on creating solutions that not only work efficiently but also deliver measurable value to users and organizations.
+                 I&apos;m a <span className="text-white font-semibold">Full Stack MERN Developer and Team Lead at BlackstoneAI</span>, where I lead a remote team and write code every day. We&apos;re delivering a live enterprise suite of HR, project management, warehouse and AMC software for a fire-safety company, and we&apos;ve shipped two multi-tenant SaaS products for SMEs.
                </p>
                <p className="text-lg text-foreground-muted leading-relaxed mb-6">
-                 Over the years, I have led development teams, architected end-to-end web applications, and delivered production-ready solutions using <span className="text-secondary font-semibold">React, Node.js, MongoDB, and cloud technologies</span>. My experience spans product development, system design, API architecture, real-time applications, automation workflows, and SaaS platforms.
-               </p>
-               <p className="text-lg text-foreground-muted leading-relaxed mb-6">
-                 Beyond development, I enjoy mentoring developers, improving engineering processes, and driving technical decisions that help teams build faster and scale confidently.
-               </p>
-               <p className="text-lg text-foreground-muted leading-relaxed mb-6">
-                 Currently, I am focused on <span className="text-primary font-semibold">AI-powered systems, agentic workflows, LLM integrations</span>, cloud-native architectures, and next-generation SaaS products that combine automation, intelligence, and exceptional user experiences.
+                 My core stack is <span className="text-secondary font-semibold">React, Node.js, Express and MongoDB</span>. I&apos;ve worked on real-time booking platforms with Socket.io, secure APIs with JWT and role-based access, and offline-first Electron POS apps. My BBA background helps me turn business requirements into software people actually use.
                </p>
                <p className="text-lg text-foreground-muted leading-relaxed">
-                 When I'm not building software, I'm exploring emerging technologies, experimenting with AI solutions, and continuously learning new ways to create impactful digital products.
+                 I&apos;m completing my MCA and currently going deeper into <span className="text-primary font-semibold">Next.js, TypeScript and LLM integration</span>. I&apos;m open to remote roles, contracts and freelance projects worldwide.
                </p>
              </div>
           </div>

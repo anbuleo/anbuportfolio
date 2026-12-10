@@ -35,6 +35,9 @@ export default {
         'float': 'float 6s ease-in-out infinite',
       },
       keyframes: {
+        shine: {
+          to: { backgroundPosition: '200% center' },
+        },
         blob: {
           '0%': { transform: 'translate(0px, 0px) scale(1)' },
           '33%': { transform: 'translate(30px, -50px) scale(1.1)' },

@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { GithubIcon as Github, LinkedinIcon as Linkedin, TwitterIcon as Twitter } from '../components/Icons';
+import { GithubIcon as Github, LinkedinIcon as Linkedin } from '../components/Icons';
 
 import logo from '../assets/logo.png';
 
-function Header() {
+// eslint-disable-next-line react/prop-types
+function Header({ ready = true }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -29,8 +30,8 @@ function Header() {
   return (
     <motion.header
       initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
+      animate={ready ? { y: 0 } : { y: -100 }}
+      transition={{ duration: 0.8, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
         scrolled ? 'py-4' : 'py-6'
       }`}
@@ -40,7 +41,7 @@ function Header() {
           scrolled ? 'glass-panel' : 'bg-transparent'
         }`}>
           {/* Logo */}
-          <a href="#" className="flex items-center">
+          <a href="#hero" className="flex items-center" aria-label="Anbu Liyon, back to top">
             <img src={logo} alt="Anbu" className="h-8 w-auto object-contain hover:scale-105 transition-transform duration-300" />
           </a>
 
@@ -66,8 +67,8 @@ function Header() {
             <a href="https://www.linkedin.com/in/anbu-liyon-068352284" target="_blank" rel="noreferrer" className="text-foreground-muted hover:text-white transition-colors">
               <Linkedin className="w-5 h-5" />
             </a>
-            <a href="#contact" className="px-5 py-2 text-sm font-medium text-white bg-primary hover:bg-primary-light rounded-full transition-colors shadow-[0_0_15px_rgba(99,102,241,0.5)]">
-              Let's Talk
+            <a href="#contact" className="px-5 py-2 text-sm font-medium text-white bg-primary hover:bg-primary-light rounded-full transition-colors shadow-[0_0_15px_rgba(249,115,22,0.5)]">
+              Hire Me
             </a>
           </div>
 
