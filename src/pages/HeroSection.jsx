@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { Typewriter } from 'react-simple-typewriter';
 import { motion, useMotionValue, useSpring, useScroll, useTransform } from 'framer-motion';
 import { Download, ArrowRight } from 'lucide-react';
-import profilePic from '../assets/profilePic.jpg';
+import profilePic from '../assets/profilePic.webp';
 
 const RESUME_URL = '/Anbuliyon_Full_Stack_Resume.pdf';
 
@@ -50,7 +49,7 @@ function HeroSection({ ready = true }) {
 
   return (
     <section ref={ref} id="hero" className="min-h-screen relative flex items-center pt-24 pb-12 z-10">
-      <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <motion.div
           variants={container}
           initial="hidden"
@@ -64,34 +63,18 @@ function HeroSection({ ready = true }) {
             </span>
             Open to remote, contract &amp; freelance work
           </motion.div>
-          <motion.h1 variants={item} className="text-5xl md:text-7xl font-black mb-6 leading-tight">
-            Hi, I&apos;m{' '}
+          <motion.p variants={item} className="text-lg md:text-xl font-semibold text-white mb-3">
+            Anbu Liyon <span className="text-foreground-muted font-normal">· Full Stack MERN Developer &amp; Team Lead</span>
+          </motion.p>
+          <motion.h1 variants={item} className="text-4xl md:text-6xl font-black mb-6 leading-[1.1] tracking-tight">
+            I lead teams that ship{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-[shine_4s_linear_infinite]">
-              Anbu Liyon
+              enterprise &amp; SaaS software
             </span>
           </motion.h1>
-          <motion.h2 variants={item} className="text-2xl md:text-3xl text-foreground-muted font-light mb-8 h-[40px]">
-            {ready && (
-              <Typewriter
-                words={[
-                  'Full Stack MERN Developer',
-                  'Team Lead @ BlackstoneAI',
-                  'Multi-Tenant SaaS Builder',
-                  'Node.js Backend Engineer',
-                  'Founder of Byte Pairs',
-                ]}
-                loop={0}
-                cursor
-                cursorStyle="_"
-                typeSpeed={70}
-                deleteSpeed={50}
-                delaySpeed={1200}
-              />
-            )}
-          </motion.h2>
           <motion.p variants={item} className="text-lg text-foreground-muted max-w-xl mb-10 leading-relaxed">
-            I lead teams and ship production SaaS and enterprise software: HR, project management, warehouse and AMC
-            systems, plus multi-tenant products for SMEs. I build with React, Node.js and MongoDB.
+            Team Lead at BlackstoneAI. We&apos;re delivering a live HR, project, warehouse and AMC suite for a fire-safety
+            company, and two multi-tenant SaaS products for SMEs, built on React, Node.js and MongoDB.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap gap-4">
@@ -109,19 +92,19 @@ function HeroSection({ ready = true }) {
           animate={ready ? { opacity: 1, scale: 1, filter: 'blur(0px)' } : {}}
           transition={{ duration: 1, delay: 0.35, ease: 'easeOut' }}
           style={{ y: imgY }}
-          className="relative flex justify-center lg:justify-end"
+          className="relative flex justify-center lg:justify-end order-first lg:order-none"
         >
           {/* Animated rings around image */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] md:w-[450px] md:h-[450px] rounded-full border border-primary/20 animate-[spin_10s_linear_infinite]">
+          <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] md:w-[450px] md:h-[450px] rounded-full border border-primary/20 animate-[spin_10s_linear_infinite]">
             <span className="absolute -top-1.5 left-1/2 w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_rgba(249,115,22,0.9)]" />
           </div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] md:w-[500px] md:h-[500px] rounded-full border border-secondary/20 animate-[spin_15s_linear_infinite_reverse]">
+          <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] md:w-[500px] md:h-[500px] rounded-full border border-secondary/20 animate-[spin_15s_linear_infinite_reverse]">
             <span className="absolute top-1/2 -right-1 w-2 h-2 rounded-full bg-secondary shadow-[0_0_10px_rgba(251,191,36,0.9)]" />
           </div>
 
-          <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-white/10 shadow-[0_0_50px_rgba(249,115,22,0.3)] z-10 group animate-float">
+          <div className="relative w-36 h-36 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-white/10 shadow-[0_0_50px_rgba(249,115,22,0.3)] z-10 group animate-float">
             <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <img src={profilePic} alt="Anbu Liyon" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            <img src={profilePic} alt="Anbu Liyon" width="384" height="384" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
           </div>
         </motion.div>
       </div>

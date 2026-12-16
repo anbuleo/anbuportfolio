@@ -3,7 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import logo from '../assets/logo.png';
 
 const TAGLINE = ['Full Stack MERN Developer', 'Team Lead', 'SaaS Builder'];
-const DURATION = 2800; // ms the counter takes to reach 100
+const DURATION = 2800; // ms the counter takes to reach 100 on the first visit
+const QUICK_DURATION = 900; // repeat visits in the same browser session
 const EASE = [0.76, 0, 0.24, 1];
 const SMOOTH = [0.21, 0.47, 0.32, 0.98];
 
@@ -20,13 +21,13 @@ const NBU_LEFT = 39; // % where "NBU" starts
 //  5. a light sweep runs across the whole logo, name + cycling tagline appear
 //  6. counter hits 100 -> content zooms out, the halves split open (exit, via AnimatePresence in App)
 // eslint-disable-next-line react/prop-types
-const SplashScreen = ({ onDone }) => {
+const SplashScreen = ({ onDone, quick = false }) => {
   const reduce = useReducedMotion();
   const [progress, setProgress] = useState(0);
   const [elapsed, setElapsed] = useState(0); // linear 0..1, drives the tagline timing
 
   useEffect(() => {
-    const total = reduce ? 400 : DURATION;
+    const total = reduce ? 400 : quick ? QUICK_DURATION : DURATION;
     let raf;
     let timer;
     const start = performance.now();
@@ -35,14 +36,14 @@ const SplashScreen = ({ onDone }) => {
       setProgress(Math.round((1 - Math.pow(1 - t, 3)) * 100));
       setElapsed(t);
       if (t < 1) raf = requestAnimationFrame(tick);
-      else timer = setTimeout(onDone, reduce ? 0 : 350);
+      else timer = setTimeout(onDone, reduce || quick ? 0 : 350);
     };
     raf = requestAnimationFrame(tick);
     // Safety net: if animation frames are throttled (background tab, low-power mode),
     // never leave the visitor stuck on the splash.
     const fallback = setTimeout(onDone, total + 2000);
     return () => { cancelAnimationFrame(raf); clearTimeout(timer); clearTimeout(fallback); };
-  }, [onDone, reduce]);
+  }, [onDone, reduce, quick]);
 
   // First tagline appears with the name (~70% through), then the next two follow.
   const taglineIndex = elapsed < 0.8 ? 0 : elapsed < 0.92 ? 1 : 2;
@@ -54,7 +55,7 @@ const SplashScreen = ({ onDone }) => {
       role="status"
       aria-label="Loading portfolio"
       className="fixed inset-0 z-[100] overflow-hidden"
-      exit={{ opacity: 0, transition: { delay: reduce ? 0 : 1, duration: 0.01 } }}
+      exit={{ opacity: 0, transition: { delay: reduce ? 0 : quick ? 0.7 : 1, duration: 0.01 } }}
     >
       {/* Split curtains: top and bottom halves slide apart on exit */}
       <motion.div
@@ -91,6 +92,19 @@ const SplashScreen = ({ onDone }) => {
           transition={{ duration: 2, times: [0, 0.4, 1], ease: 'easeOut' }}
         />
 
+        {quick ? (
+          // Repeat visit: the whole logo simply scales in.
+          <motion.img
+            src={logo}
+            alt="ANBU"
+            draggable={false}
+            className="relative w-[240px] md:w-[360px] select-none"
+            initial={{ opacity: 0, scale: 0.9, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+            transition={{ duration: 0.5, ease: SMOOTH }}
+          />
+        ) : (
+          <>
         {/* ===== Logo ===== */}
         <div className="relative w-[280px] sm:w-[360px] md:w-[460px] aspect-[850/348]">
           {/* 1. orange A: rises + wipes up from the bottom */}
@@ -197,6 +211,9 @@ const SplashScreen = ({ onDone }) => {
             {TAGLINE[taglineIndex]}
           </motion.span>
         </div>
+
+          </>
+        )}
 
         {/* progress */}
         <motion.div

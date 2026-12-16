@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import Snap from 'lenis/snap';
 import gsap from 'gsap';
@@ -7,7 +7,6 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 
 import Header from "./pages/Header";
 import HeroSection from "./pages/HeroSection";
-import Evolution3D from "./components/Evolution3D";
 import SplashScreen from "./components/SplashScreen";
 import ScrollProgress from "./components/ScrollProgress";
 import SectionReveal from "./components/SectionReveal";
@@ -15,15 +14,45 @@ import SectionNav from "./components/SectionNav";
 import AboutMeSection from "./pages/AboutMeSection";
 import ExperienceSection from "./pages/ExperienceSection";
 import SkillsSection from "./pages/SkillsSection";
-import TechStackShowcase from "./pages/TechStackShowcase";
 import ProjectSection from "./pages/ProjectSection";
-import AiInnovationSection from "./pages/AiInnovationSection";
 import ServicesSection from "./pages/ServicesSection";
 import AchievementSection from "./pages/AchievementSection";
 import ContactSection from "./pages/ContactSection";
 import Footer from "./pages/Footer";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// The 3D journey pulls in three.js (most of the JS), so it loads in its own chunk,
+// only once the visitor is near it. Scroll positions are recalculated after it mounts.
+const Evolution3D = lazy(() => import('./components/Evolution3D'));
+
+function LazyJourney() {
+  const ref = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} style={{ minHeight: near ? undefined : '100vh' }}>
+      {near && (
+        <Suspense fallback={<div style={{ height: '100vh' }} />}>
+          <Mounted onMount={() => requestAnimationFrame(() => ScrollTrigger.refresh())}>
+            <Evolution3D />
+          </Mounted>
+        </Suspense>
+      )}
+    </div>
+  );
+}
+
+function Mounted({ onMount, children }) {
+  useEffect(() => { onMount(); }, [onMount]);
+  return children;
+}
 
 const HEADER_OFFSET = -80;
 
@@ -32,11 +61,9 @@ const SECTIONS = [
   { id: 'achievements', label: 'Highlights', Component: AchievementSection, variant: 'zoom' },
   { id: 'about', label: 'About', Component: AboutMeSection, variant: 'rise' },
   { id: 'experience', label: 'Experience', Component: ExperienceSection, variant: 'slideLeft' },
-  { id: 'skills', label: 'Skills', Component: SkillsSection, variant: 'tilt' },
-  { id: 'tech-stack', label: 'Tech Stack', Component: TechStackShowcase, variant: 'zoom' },
   { id: 'projects', label: 'Projects', Component: ProjectSection, variant: 'rise' },
-  { id: 'ai-innovation', label: 'AI', Component: AiInnovationSection, variant: 'slideRight' },
-  { id: 'services', label: 'Services', Component: ServicesSection, variant: 'tilt' },
+  { id: 'skills', label: 'Skills', Component: SkillsSection, variant: 'tilt' },
+  { id: 'services', label: 'Services', Component: ServicesSection, variant: 'slideRight' },
   { id: 'contact', label: 'Contact', Component: ContactSection, variant: 'zoom' },
 ];
 
@@ -49,9 +76,16 @@ const NAV_SECTIONS = [
 function App() {
   // The splash plays on every full page load.
   const [loading, setLoading] = useState(true);
+  // Full logo animation on the first visit; a short one on reloads in the same session.
+  const [quickSplash] = useState(() => {
+    try { return sessionStorage.getItem('splashSeen') === '1'; } catch { return false; }
+  });
   const lenisRef = useRef(null);
 
-  const finishSplash = useCallback(() => setLoading(false), []);
+  const finishSplash = useCallback(() => {
+    try { sessionStorage.setItem('splashSeen', '1'); } catch { /* storage unavailable */ }
+    setLoading(false);
+  }, []);
 
   // Smooth scroll (Lenis) driven by GSAP's ticker so the pinned 3D section stays in sync,
   // plus section-by-section snapping and smooth in-page anchor links.
@@ -121,7 +155,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
-        {loading && <SplashScreen key="splash" onDone={finishSplash} />}
+        {loading && <SplashScreen key="splash" onDone={finishSplash} quick={quickSplash} />}
       </AnimatePresence>
 
       <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary/30 selection:text-white relative overflow-hidden">
@@ -147,7 +181,7 @@ function App() {
               <HeroSection ready={!loading} />
             </div>
             <div id="journey" data-snap-section data-section="evolution">
-              <Evolution3D />
+              <LazyJourney />
             </div>
             {SECTIONS.map(({ id, Component, variant }) => (
               <SectionReveal key={id} id={id} variant={variant}>

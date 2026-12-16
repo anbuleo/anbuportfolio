@@ -5,40 +5,41 @@ import TiltCard from '../components/TiltCard';
 import { ExternalLink, Building2, Users, Wrench, Warehouse, ClipboardList, ShoppingCart, Lock } from 'lucide-react';
 import { GithubIcon as Github } from '../components/Icons';
 
-import otpImg from '../assets/otpProject.png';
-import ChatApp from '../assets/ChatApp.png';
-import ResetPassword from '../assets/ResetPassword.png';
-import captionbiller from '../assets/captionbiller.png';
-import coloringGame from '../assets/coloring_game.png';
-import runnerGame from '../assets/runner_game.png';
+import ChatApp from '../assets/ChatApp.webp';
+import captionbiller from '../assets/captionbiller.webp';
+import realEstateImg from '../assets/otpProject.webp';
+import leoMobiles from '../assets/leomobiles.webp';
 
 // Client and company products are under NDA, so they have no public links or screenshots.
 const professionalProjects = [
   {
     title: 'Enterprise Suite: Fire-Safety Company',
-    category: 'Enterprise',
+    category: 'Production',
     badge: 'Live · BlackstoneAI',
     details:
       'End-to-end business software for a fire-fighting and safety services company: HR, Project Management, Warehouse Management (WMS) and AMC (annual maintenance contracts), with role-based access throughout.',
-    icons: [Users, ClipboardList, Warehouse, Wrench],
+    modules: [[Users, 'HR'], [ClipboardList, 'Projects'], [Warehouse, 'WMS'], [Wrench, 'AMC']],
+    highlights: ['Team Lead', '4 integrated modules', 'Live in production'],
     tags: ['MERN', 'RBAC', 'HR', 'WMS', 'AMC'],
   },
   {
     title: 'Workly: Service SME SaaS',
-    category: 'SaaS',
+    category: 'Production',
     badge: 'Shipped · BlackstoneAI',
     details:
       'A multi-tenant SaaS platform that service-sector SMEs use to run jobs, staff, customers and scheduling from one place.',
-    icons: [Building2, Users],
+    modules: [[Building2, 'Tenants'], [Users, 'Staff'], [ClipboardList, 'Jobs']],
+    highlights: ['Multi-tenant', 'Role-based access', 'Shipped'],
     tags: ['MERN', 'Multi-Tenant', 'SaaS'],
   },
   {
     title: 'Order: SME Order Management',
-    category: 'SaaS',
+    category: 'Production',
     badge: 'Shipped · BlackstoneAI',
     details:
       'Order lifecycle management for SMEs, covering intake, processing, status tracking and reporting dashboards.',
-    icons: [ShoppingCart, ClipboardList],
+    modules: [[ShoppingCart, 'Orders'], [ClipboardList, 'Tracking'], [Building2, 'Reports']],
+    highlights: ['SME SaaS', 'Reporting dashboards', 'Shipped'],
     tags: ['MERN', 'SaaS', 'Dashboards'],
   },
 ];
@@ -48,85 +49,67 @@ const allProjects = [
   {
     image: ChatApp,
     title: 'Real-time Chat App',
-    category: 'MERN',
-    details: 'A fully functional real-time chat application using React, TailwindCSS, MongoDB, NodeJS, and Socket.io.',
+    category: 'Open Source',
+    details: 'A real-time chat application built with Socket.io, React, Tailwind CSS, Node.js and MongoDB.',
     deployedURL: 'https://leochatapp.onrender.com/login',
     gitHubURL: 'https://github.com/anbuleo/ChatApp',
     tags: ['React', 'Socket.io', 'MongoDB']
   },
   {
     image: captionbiller,
-    title: 'Caption Biller SaaS',
-    category: 'SaaS',
-    details: 'A web-based SaaS platform to manage billing, invoicing, and customer payments efficiently.',
+    title: 'Caption Biller',
+    category: 'Open Source',
+    details: 'A billing and invoicing web app for small businesses: customers, invoices and payment tracking.',
     deployedURL: 'https://leobiller.netlify.app/',
     gitHubURL: 'https://github.com/anbuleo/captionBiller',
-    tags: ['MERN', 'Tailwind', 'SaaS']
+    tags: ['MERN', 'Tailwind', 'Billing']
   },
   {
-    image: otpImg,
-    title: 'Secure OTP Manager',
-    category: 'MERN',
-    details: 'A full-stack authentication system with secure OTP verification, admin logging, and role-based access.',
+    image: leoMobiles,
+    title: 'Leo Mobiles E-commerce',
+    category: 'Open Source',
+    details: 'A mobile-phone store with product catalogue, cart and Razorpay payment integration, built with reusable React components.',
+    deployedURL: 'https://leomobile.netlify.app',
+    gitHubURL: 'https://github.com/anbuleo/Leomobiles',
+    tags: ['React', 'Razorpay', 'E-commerce']
+  },
+  {
+    image: realEstateImg,
+    title: 'LeoRealEstate',
+    category: 'Open Source',
+    details: 'A MERN property-listing platform with search, an admin dashboard and OTP-login analytics charts.',
     deployedURL: 'https://tiny-youtiao-4887c2.netlify.app/',
     gitHubURL: 'https://github.com/anbuleo/mern_realEstate',
-    tags: ['React', 'Node.js', 'Auth']
-  },
-  {
-    image: coloringGame,
-    title: 'Coloring Kingdom Game',
-    category: 'Frontend',
-    details: 'A beautiful fantasy castle coloring book game with vibrant colors and engaging UI built with modern React.',
-    deployedURL: 'https://coloring-app-six.vercel.app/',
-    gitHubURL: 'https://github.com/anbuleo/coloring-kingdom',
-    tags: ['React', 'Game', 'UI/UX']
-  },
-  {
-    image: runnerGame,
-    title: '3D Endless Runner',
-    category: 'Frontend',
-    details: 'A 3D endless runner game featuring a stylized character, futuristic tracks, and dynamic obstacles.',
-    deployedURL: 'https://rungame-umber.vercel.app/',
-    gitHubURL: 'https://github.com/anbuleo/runner-game',
-    tags: ['React Three Fiber', '3D', 'Game']
-  },
-  {
-    image: ResetPassword,
-    title: 'Authentication Microservice',
-    category: 'Backend',
-    details: 'A robust backend service for managing password resets, hashed storage, and OTP verification via email.',
-    deployedURL: 'https://otpmanagercapone.netlify.app/',
-    gitHubURL: 'https://github.com/anbuleo/otp_manager',
-    tags: ['Express', 'MongoDB', 'JWT']
+    tags: ['MERN', 'Tailwind', 'Admin Dashboard']
   }
 ];
 
-const filters = ['All', 'Enterprise', 'SaaS', 'MERN', 'Frontend', 'Backend'];
+const filters = ['All', 'Production', 'Open Source'];
 
-// Visual header for NDA projects: animated gradient with the module icons.
-// eslint-disable-next-line react/prop-types
-const NdaCover = ({ icons, badge }) => (
-  <div className="relative aspect-video overflow-hidden border-b border-white/10 bg-gradient-to-br from-primary/25 via-background-light to-secondary/20 flex items-center justify-center">
-    <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:18px_18px]" />
-    <div className="relative flex gap-4">
-      {/* eslint-disable-next-line react/prop-types */}
-      {icons.map((Icon, i) => (
+// Visual header for NDA projects: no screenshots allowed, so show the product's modules
+// as an app-window mock instead.
+const NdaCover = ({ modules, badge }) => (
+  <div className="relative aspect-video overflow-hidden border-b border-white/10 bg-gradient-to-br from-primary/20 via-background-light to-secondary/15 p-5 flex flex-col">
+    <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:18px_18px]" />
+    <div className="relative flex items-center justify-between mb-4">
+      <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-black/50 border border-primary/40 text-primary-light">{badge}</span>
+      <span className="flex items-center gap-1 text-[11px] text-foreground-muted"><Lock className="w-3 h-3" /> Under NDA</span>
+    </div>
+    <div className="relative grid grid-cols-2 gap-2.5 flex-1">
+      {modules.map(([Icon, label], i) => (
         <motion.div
-          key={i}
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 3, repeat: Infinity, delay: i * 0.3, ease: 'easeInOut' }}
-          className="p-3 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md group-hover:bg-primary/20 transition-colors"
+          key={label}
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 + i * 0.08 }}
+          className="flex items-center gap-2.5 rounded-lg bg-white/[0.07] border border-white/10 px-3 group-hover:border-primary/40 transition-colors"
         >
-          <Icon className="w-6 h-6 text-white" />
+          <span className="p-1.5 rounded-md bg-primary/15"><Icon className="w-4 h-4 text-primary" /></span>
+          <span className="text-sm font-medium text-white">{label}</span>
         </motion.div>
       ))}
     </div>
-    <span className="absolute top-3 left-3 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-black/50 border border-primary/40 text-primary-light backdrop-blur-md">
-      {badge}
-    </span>
-    <span className="absolute bottom-3 right-3 flex items-center gap-1 text-[11px] text-foreground-muted">
-      <Lock className="w-3 h-3" /> Under NDA
-    </span>
   </div>
 );
 
@@ -144,7 +127,7 @@ function ProjectSection() {
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gradient">Featured Work</h2>
             <p className="mt-4 text-foreground-muted text-lg max-w-2xl mx-auto">
-              Production software I&apos;ve led and built, plus open-source projects.
+              Production software I&apos;ve led at BlackstoneAI, plus open-source projects you can run and read.
             </p>
           </div>
         </FadeIn>
@@ -196,20 +179,25 @@ function ProjectSection() {
                           loading="lazy"
                           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                         />
-                        <div className="absolute top-4 right-4 z-20 flex space-x-2 opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
-                          <a href={project.gitHubURL} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`} className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary transition-colors">
+                        <div className="absolute top-3 right-3 z-20 flex space-x-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all md:translate-y-2 md:group-hover:translate-y-0">
+                          <a href={project.gitHubURL} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`} className="w-11 h-11 flex items-center justify-center bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary transition-colors">
                             <Github className="w-5 h-5" />
                           </a>
-                          <a href={project.deployedURL} target="_blank" rel="noreferrer" aria-label={`${project.title} live demo`} className="p-2 bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary transition-colors">
+                          <a href={project.deployedURL} target="_blank" rel="noreferrer" aria-label={`${project.title} live demo`} className="w-11 h-11 flex items-center justify-center bg-black/60 backdrop-blur-md rounded-full text-white hover:bg-primary transition-colors">
                             <ExternalLink className="w-5 h-5" />
                           </a>
                         </div>
                       </div>
                     ) : (
-                      <NdaCover icons={project.icons} badge={project.badge} />
+                      <NdaCover modules={project.modules} badge={project.badge} />
                     )}
                     <div className="p-6 flex flex-col flex-grow">
-                      <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-4">{project.title}</h3>
+                      <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-3">{project.title}</h3>
+                      {project.highlights && (
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 mb-3 text-xs font-semibold text-primary-light">
+                          {project.highlights.map((h) => <span key={h}>• {h}</span>)}
+                        </div>
+                      )}
                       <p className="text-foreground-muted mb-6 flex-grow text-sm leading-relaxed">{project.details}</p>
                       <div className="flex flex-wrap gap-2 mt-auto">
                         {project.tags.map(tag => (
@@ -228,7 +216,7 @@ function ProjectSection() {
 
         {filteredProjects.length === 0 && (
           <div className="text-center py-20 text-foreground-muted">
-            No projects found in this category yet. Check back soon!
+            No projects in this category.
           </div>
         )}
       </div>

@@ -33,7 +33,7 @@ function Footer() {
             <ul className="space-y-2">
               {links.map((l) => (
                 <li key={l.name}>
-                  <a href={l.href} className="text-foreground-muted hover:text-primary transition-colors">{l.name}</a>
+                  <a href={l.href} className="inline-block py-2 text-foreground-muted hover:text-primary transition-colors">{l.name}</a>
                 </li>
               ))}
             </ul>
@@ -41,10 +41,10 @@ function Footer() {
           <div>
             <h3 className="text-white font-bold mb-4 text-base">Connect</h3>
             <div className="flex space-x-3 mb-4">
-              <a href="https://github.com/anbuleo" target="_blank" rel="noreferrer" aria-label="GitHub" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-foreground-muted hover:bg-primary hover:text-white transition-all">
+              <a href="https://github.com/anbuleo" target="_blank" rel="noreferrer" aria-label="GitHub" className="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center text-foreground-muted hover:bg-primary hover:text-white transition-all">
                 <Github className="w-5 h-5" />
               </a>
-              <a href="https://www.linkedin.com/in/anbu-liyon-068352284" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-foreground-muted hover:bg-primary hover:text-white transition-all">
+              <a href="https://www.linkedin.com/in/anbu-liyon-068352284" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center text-foreground-muted hover:bg-primary hover:text-white transition-all">
                 <Linkedin className="w-5 h-5" />
               </a>
             </div>

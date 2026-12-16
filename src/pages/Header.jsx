@@ -21,9 +21,9 @@ function Header({ ready = true }) {
   const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
-    { name: 'AI', href: '#ai-innovation' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Services', href: '#services' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -60,11 +60,11 @@ function Header({ ready = true }) {
           </nav>
 
           {/* Socials & CTA */}
-          <div className="hidden md:flex items-center space-x-4">
-            <a href="https://github.com/anbuleo" target="_blank" rel="noreferrer" className="text-foreground-muted hover:text-white transition-colors">
+          <div className="hidden md:flex items-center space-x-2">
+            <a href="https://github.com/anbuleo" target="_blank" rel="noreferrer" aria-label="GitHub" className="w-11 h-11 flex items-center justify-center text-foreground-muted hover:text-white transition-colors">
               <Github className="w-5 h-5" />
             </a>
-            <a href="https://www.linkedin.com/in/anbu-liyon-068352284" target="_blank" rel="noreferrer" className="text-foreground-muted hover:text-white transition-colors">
+            <a href="https://www.linkedin.com/in/anbu-liyon-068352284" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 flex items-center justify-center text-foreground-muted hover:text-white transition-colors">
               <Linkedin className="w-5 h-5" />
             </a>
             <a href="#contact" className="px-5 py-2 text-sm font-medium text-white bg-primary hover:bg-primary-light rounded-full transition-colors shadow-[0_0_15px_rgba(249,115,22,0.5)]">
@@ -74,7 +74,9 @@ function Header({ ready = true }) {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden text-foreground hover:text-primary transition-colors"
+            className="md:hidden w-11 h-11 flex items-center justify-center text-foreground hover:text-primary transition-colors"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
